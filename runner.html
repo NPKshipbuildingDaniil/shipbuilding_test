@@ -1,0 +1,1153 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Тест — Тестовые формы</title>
+  <meta name="theme-color" content="#3355CC" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="css/style.css" />
+
+<style>
+/* ═══════════════════════════════════════════════
+   RUNNER — специфичные стили
+   ═══════════════════════════════════════════════ */
+
+/* ── Экраны ────────────────────────────────────── */
+.screen { display: none; }
+.screen.active { display: block; animation: fadeInUp 0.35s ease both; }
+
+.runner-wrap {
+  max-width: 700px;
+  margin: 0 auto;
+  padding: var(--space-xl) var(--space-lg) var(--space-2xl);
+}
+
+@media (max-width: 640px) {
+  .runner-wrap { padding: var(--space-lg) var(--space-md) var(--space-xl); }
+}
+
+.back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--text-secondary);
+  text-decoration: none;
+  font-size: 0.85rem;
+  font-weight: 500;
+  margin-bottom: var(--space-xl);
+  transition: color var(--transition);
+}
+.back-link:hover { color: var(--color-accent); }
+.back-link svg { width: 16px; height: 16px; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+/* ── Экран входа (entry) ───────────────────────── */
+.entry-card {
+  background: var(--surface);
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: var(--space-xl);
+}
+
+.entry-header {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  margin-bottom: var(--space-xl);
+}
+.entry-icon-big {
+  font-size: 2.5rem;
+  width: 60px; height: 60px;
+  background: rgba(51,85,204,0.08);
+  border-radius: var(--radius-md);
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+}
+.entry-title-text { font-size: 1.3rem; font-weight: 700; color: var(--text-primary); }
+.entry-desc-text  { font-size: 0.85rem; color: var(--text-secondary); margin-top: 3px; }
+
+.form-group { margin-bottom: var(--space-md); }
+.form-label {
+  display: block;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  margin-bottom: 6px;
+}
+.form-input {
+  width: 100%;
+  padding: 12px var(--space-md);
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-md);
+  font-family: inherit;
+  font-size: 0.95rem;
+  color: var(--text-primary);
+  background: var(--bg);
+  outline: none;
+  transition: border-color var(--transition), box-shadow var(--transition);
+}
+.form-input:focus {
+  border-color: var(--color-accent);
+  box-shadow: 0 0 0 3px rgba(51,85,204,0.1);
+}
+.form-input.shake { animation: shake 0.4s ease; }
+
+@keyframes shake {
+  0%,100% { transform: translateX(0); }
+  20%     { transform: translateX(-8px); }
+  40%     { transform: translateX(8px); }
+  60%     { transform: translateX(-5px); }
+  80%     { transform: translateX(5px); }
+}
+
+.entry-divider {
+  height: 1px;
+  background: var(--border);
+  margin: var(--space-lg) 0;
+}
+
+.entry-actions {
+  display: flex;
+  gap: var(--space-md);
+  flex-wrap: wrap;
+}
+
+.btn-secondary {
+  flex: 1;
+  min-width: 160px;
+  padding: 12px 20px;
+  background: transparent;
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-full);
+  font-family: inherit;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: all var(--transition);
+}
+.btn-secondary:hover {
+  border-color: var(--color-accent);
+  color: var(--color-accent);
+  background: rgba(51,85,204,0.04);
+}
+
+.btn-primary {
+  flex: 1;
+  min-width: 160px;
+  padding: 12px 20px;
+  background: var(--color-accent);
+  border: none;
+  border-radius: var(--radius-full);
+  font-family: inherit;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #fff;
+  cursor: pointer;
+  transition: background var(--transition), transform var(--transition);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+.btn-primary:hover:not(:disabled) { background: var(--btn-hover); transform: translateY(-1px); }
+.btn-primary:disabled { opacity: 0.4; cursor: not-allowed; }
+
+/* ── Экран подготовки (prep) ───────────────────── */
+.prep-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-md);
+  margin-bottom: var(--space-xl);
+  flex-wrap: wrap;
+}
+.prep-bar-title {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+.prep-bar-sub {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+.prep-bar-actions { display: flex; gap: var(--space-sm); }
+
+.prep-filters {
+  display: flex; gap: var(--space-sm); margin-bottom: var(--space-xl);
+  flex-wrap: nowrap; overflow-x: auto; justify-content: flex-start;
+  -webkit-overflow-scrolling: touch; padding-bottom: 4px;
+}
+.prep-filters::-webkit-scrollbar { display: none; }
+.prep-filter-btn {
+  background: var(--surface); border: 1.5px solid var(--border);
+  border-radius: var(--radius-full); padding: 8px 16px;
+  font-size: 0.85rem; font-weight: 600; color: var(--text-secondary);
+  cursor: pointer; transition: all var(--transition); white-space: nowrap;
+}
+.prep-filter-btn:hover { border-color: var(--color-accent); color: var(--color-accent); background: rgba(51,85,204,0.04); }
+.prep-filter-btn.active { background: var(--color-accent); border-color: var(--color-accent); color: #fff; }
+
+.prep-section { margin-bottom: var(--space-xl); }
+
+.prep-section-head {
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  padding: 6px 12px;
+  border-radius: var(--radius-full);
+  display: inline-flex;
+  margin-bottom: var(--space-md);
+}
+.prep-section-head.g3 { background: rgba(41,128,185,0.12); color: #2980b9; }
+.prep-section-head.g4 { background: rgba(183,118,10,0.12); color: #b8760a; }
+.prep-section-head.g5 { background: rgba(51,85,204,0.12);  color: var(--color-accent); }
+
+.prep-q-card {
+  background: var(--surface);
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: var(--space-lg);
+  margin-bottom: var(--space-md);
+}
+.prep-q-num {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--color-accent);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: var(--space-sm);
+}
+.prep-q-text {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  line-height: 1.5;
+  margin-bottom: var(--space-md);
+}
+.prep-opts { display: flex; flex-direction: column; gap: 6px; }
+.prep-opt {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 12px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  background: var(--bg);
+  font-size: 0.88rem;
+  color: var(--text-secondary);
+}
+.prep-opt-correct {
+  border-color: #22c55e;
+  background: rgba(34,197,94,0.06);
+  color: var(--text-primary);
+  font-weight: 500;
+}
+.prep-letter {
+  width: 24px; height: 24px;
+  border-radius: 5px;
+  background: var(--border);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 0.75rem; font-weight: 700;
+  color: var(--text-muted);
+  flex-shrink: 0;
+}
+.prep-letter-ok { background: #22c55e; color: #fff; }
+.prep-check { margin-left: auto; color: #22c55e; font-weight: 700; }
+.prep-hint {
+  margin-top: var(--space-sm);
+  padding: 8px 12px;
+  background: rgba(126,200,227,0.12);
+  border-left: 3px solid var(--color-accent-ice);
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  font-size: 0.82rem;
+  color: var(--text-secondary);
+}
+
+/* ── Экран теста (test) ────────────────────────── */
+.test-topbar {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  padding: var(--space-sm) 0;
+  margin-bottom: var(--space-lg);
+  flex-wrap: wrap;
+}
+.test-student { font-size: 0.88rem; font-weight: 600; color: var(--text-primary); flex: 1; }
+.test-badge {
+  padding: 4px 12px;
+  border-radius: var(--radius-full);
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+.test-badge.g3 { background: rgba(41,128,185,0.12); color: #2980b9; }
+.test-badge.g4 { background: rgba(183,118,10,0.12); color: #b8760a; }
+.test-badge.g5 { background: rgba(51,85,204,0.12);  color: var(--color-accent); }
+.test-timer {
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--text-secondary);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.03em;
+}
+
+.progress-wrap { margin-bottom: var(--space-xl); }
+.progress-meta {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  margin-bottom: 6px;
+}
+.progress-bar { height: 5px; background: var(--border); border-radius: var(--radius-full); overflow: hidden; }
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--color-accent), var(--color-accent-ice));
+  border-radius: var(--radius-full);
+  transition: width 0.45s cubic-bezier(0.4,0,0.2,1);
+}
+
+.question-card {
+  background: var(--surface);
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: var(--space-xl);
+  margin-bottom: var(--space-lg);
+}
+.q-num {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--color-accent);
+  margin-bottom: var(--space-sm);
+}
+.q-text {
+  font-size: clamp(0.97rem, 2.4vw, 1.1rem);
+  font-weight: 600;
+  color: var(--text-primary);
+  line-height: 1.55;
+  margin-bottom: var(--space-lg);
+}
+.options-list { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+.option-btn {
+  width: 100%;
+  text-align: left;
+  background: var(--bg);
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 13px var(--space-md);
+  font-family: inherit;
+  font-size: 0.93rem;
+  color: var(--text-primary);
+  cursor: pointer;
+  transition: all var(--transition);
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-md);
+  line-height: 1.45;
+}
+.option-btn:hover:not(:disabled) {
+  border-color: var(--color-accent);
+  background: rgba(51,85,204,0.04);
+}
+.option-letter {
+  width: 28px; height: 28px;
+  border-radius: 7px;
+  background: var(--border);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 0.78rem; font-weight: 700;
+  color: var(--text-secondary);
+  flex-shrink: 0;
+  margin-top: 1px;
+  transition: all var(--transition);
+}
+.option-btn.correct { border-color: #22c55e; background: rgba(34,197,94,0.06); }
+.option-btn.correct .option-letter { background: #22c55e; color: #fff; }
+.option-btn.wrong   { border-color: #E03030; background: rgba(224,48,48,0.05); }
+.option-btn.wrong   .option-letter { background: #E03030; color: #fff; }
+.option-btn:disabled { cursor: default; }
+
+.hint-btn {
+  margin-top: var(--space-md);
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background: none;
+  border: none;
+  color: var(--text-muted);
+  font-family: inherit;
+  font-size: 0.82rem;
+  cursor: pointer;
+  padding: 0;
+  transition: color var(--transition);
+}
+.hint-btn:hover { color: var(--color-accent-ice); }
+.hint-btn svg { width: 14px; height: 14px; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; }
+
+.hint-box {
+  margin-top: 8px;
+  padding: 10px 14px;
+  background: rgba(126,200,227,0.12);
+  border-left: 3px solid var(--color-accent-ice);
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  line-height: 1.5;
+  display: none;
+}
+.hint-box.show { display: block; animation: fadeInUp 0.2s ease both; }
+
+.feedback-wrap { display: none; margin-top: var(--space-md); }
+.feedback-wrap.show { display: block; animation: fadeInUp 0.25s ease both; }
+.feedback-main {
+  padding: var(--space-md);
+  border-radius: var(--radius-md);
+  font-size: 0.88rem;
+  line-height: 1.55;
+  margin-bottom: 8px;
+}
+.feedback-main.ok  { background: rgba(34,197,94,0.08);  border-left: 3px solid #22c55e; color: #166534; }
+.feedback-main.err { background: rgba(224,48,48,0.07);  border-left: 3px solid #E03030; color: #991b1b; }
+.wrong-exp {
+  padding: 9px 14px;
+  background: rgba(0,0,0,0.02);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  font-size: 0.82rem;
+  color: var(--text-secondary);
+  line-height: 1.5;
+  margin-top: 6px;
+}
+.wrong-exp strong { color: #E03030; margin-right: 3px; }
+
+.exp-toggle-btn {
+  background: none;
+  border: none;
+  color: var(--color-accent);
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 6px;
+  padding: 4px 0;
+  font-family: inherit;
+  transition: opacity var(--transition);
+}
+.exp-toggle-btn:hover { opacity: 0.7; }
+.exp-toggle-btn svg {
+  width: 16px;
+  height: 16px;
+  stroke: currentColor;
+  stroke-width: 2.5;
+  fill: none;
+}
+
+.hint-row {
+  display: flex;
+  align-items: center;
+  margin-top: var(--space-md);
+}
+.nav-row {
+  display: flex;
+  justify-content: stretch;
+  margin-top: var(--space-md);
+}
+.btn-next {
+  width: 100%;
+  justify-content: center;
+  background: var(--color-accent);
+  color: #fff;
+  border: none;
+  border-radius: var(--radius-full);
+  padding: 14px 28px;
+  font-family: inherit;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background var(--transition), transform var(--transition);
+  display: none;
+  align-items: center;
+  gap: 6px;
+}
+.btn-next.show { display: inline-flex; }
+.btn-next:hover { background: var(--btn-hover); transform: translateY(-1px); }
+
+/* Кнопка в режиме «Проверить» — янтарный акцент */
+.btn-next.check-mode {
+  background: #b8760a;
+}
+.btn-next.check-mode:hover { background: #a06608; }
+
+/* Вариант ответа — выбран, но ещё не проверен */
+.option-btn.selected-opt {
+  border-color: var(--color-accent);
+  background: rgba(51,85,204,0.07);
+}
+.option-btn.selected-opt .option-letter {
+  background: var(--color-accent);
+  color: #fff;
+}
+
+/* Счётчик подсказок */
+.hint-counter {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  margin-left: 8px;
+  font-weight: 500;
+}
+.hint-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+/* ── Экран отчёта (report) ─────────────────────── */
+.report-card {
+  background: var(--surface);
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+}
+.report-header {
+  background: var(--color-accent);
+  padding: var(--space-md) var(--space-lg);
+  color: #fff;
+}
+.report-header-title { font-size: 1.05rem; font-weight: 700; margin-bottom: 2px; }
+.report-header-meta  { font-size: 0.8rem; opacity: 0.8; }
+
+.report-body { padding: var(--space-lg); }
+
+.rep-info-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-sm);
+  margin-bottom: var(--space-md);
+}
+@media (max-width: 480px) { .rep-info-grid { grid-template-columns: 1fr; } }
+
+.rep-info-item label {
+  display: block;
+  font-size: 0.72rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-muted);
+  margin-bottom: 3px;
+}
+.rep-info-item span { font-size: 0.95rem; font-weight: 600; color: var(--text-primary); }
+
+.rep-grade-block {
+  border-radius: var(--radius-md);
+  padding: var(--space-md);
+  text-align: center;
+  margin-bottom: var(--space-md);
+  border: 1.5px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-lg);
+}
+.rep-grade-icon { font-size: 2.5rem; }
+.rep-grade-info { text-align: left; }
+.rep-grade-num  { font-size: 2.8rem; font-weight: 700; line-height: 1; display: block; }
+.rep-grade-label { font-size: 0.85rem; color: var(--text-secondary); margin-top: 4px; font-weight: 600; }
+
+.rep-stats {
+  display: flex;
+  gap: var(--space-sm);
+  margin-bottom: var(--space-lg);
+  flex-wrap: wrap;
+}
+.rep-stat {
+  flex: 1;
+  min-width: 100px;
+  background: var(--bg);
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 10px;
+  text-align: center;
+}
+.rep-stat-val { font-size: 1.2rem; font-weight: 700; color: var(--text-primary); }
+.rep-stat-lbl { font-size: 0.7rem; color: var(--text-muted); margin-top: 2px; }
+
+.score-bar-wrap { margin-bottom: var(--space-lg); display: none; } /* hide score bar to save space */
+.score-bar-title {
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-muted);
+  margin-bottom: var(--space-sm);
+}
+.score-bar {
+  height: 10px;
+  border-radius: var(--radius-full);
+  background: var(--border);
+  overflow: hidden;
+  display: flex;
+  margin-bottom: 6px;
+}
+.bar-correct   { height: 100%; transition: width 0.6s ease; }
+.bar-incorrect { height: 100%; background: rgba(224,48,48,0.25); transition: width 0.6s ease; }
+.score-bar-labels { display: flex; justify-content: space-between; font-size: 0.8rem; color: var(--text-secondary); }
+
+.rep-table-title {
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-muted);
+  margin-bottom: var(--space-sm);
+}
+.rep-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.83rem;
+}
+.rep-table th {
+  text-align: left;
+  padding: 8px 10px;
+  background: var(--bg);
+  border-bottom: 2px solid var(--border);
+  color: var(--text-muted);
+  font-weight: 600;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+.rep-table td { padding: 9px 10px; border-bottom: 1px solid var(--border); vertical-align: top; }
+.rep-table tr:last-child td { border-bottom: none; }
+.td-num { width: 32px; color: var(--text-muted); font-weight: 700; }
+.td-q   { color: var(--text-primary); }
+.td-ans { text-align: center; font-weight: 600; color: var(--text-secondary); }
+.td-res { text-align: center; font-weight: 700; }
+.td-res.ok  { color: #22c55e; }
+.td-res.err { color: #E03030; }
+
+.rep-advice {
+  margin-top: var(--space-lg);
+  padding: var(--space-md);
+  background: rgba(224,48,48,0.07);
+  border-left: 3px solid #E03030;
+  border-radius: 0 var(--radius-md) var(--radius-md) 0;
+  font-size: 0.88rem;
+  color: #991b1b;
+  line-height: 1.5;
+}
+
+.rep-actions {
+  display: flex;
+  gap: var(--space-sm);
+  margin-top: var(--space-md);
+  flex-wrap: wrap;
+}
+.rep-actions .btn-primary,
+.rep-actions .btn-secondary { flex: initial; }
+
+/* ── Ошибка ────────────────────────────────────── */
+.error-screen {
+  text-align: center;
+  padding: var(--space-2xl) var(--space-lg);
+}
+.error-screen p { color: var(--text-muted); margin-top: var(--space-md); }
+
+/* ═══════════════════════════════════════════════
+   МОДАЛЬНЫЕ ОКНА
+   ═══════════════════════════════════════════════ */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(26,32,51,0.55);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  z-index: 999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-lg);
+  animation: fadeIn 0.2s ease both;
+}
+.modal-overlay.hidden { display: none; }
+
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+.modal-box {
+  background: var(--surface);
+  border-radius: var(--radius-lg);
+  padding: var(--space-xl);
+  width: 100%;
+  max-width: 480px;
+  max-height: calc(100vh - 40px);
+  overflow-y: auto;
+  box-shadow: var(--shadow-lg);
+  animation: fadeInUp 0.3s ease both;
+}
+
+/* Модальное: выбор оценки */
+.modal-title {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: var(--space-sm);
+}
+.modal-sub {
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  margin-bottom: var(--space-lg);
+  line-height: 1.5;
+}
+.grade-cards { display: flex; flex-direction: column; gap: var(--space-md); margin-bottom: var(--space-lg); }
+.grade-card {
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: var(--space-md);
+  cursor: pointer;
+  transition: all var(--transition);
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-md);
+}
+.grade-card:hover { border-color: var(--color-accent); background: rgba(51,85,204,0.03); }
+.grade-card.selected { border-color: var(--color-accent); background: rgba(51,85,204,0.06); box-shadow: 0 0 0 2px rgba(51,85,204,0.15); }
+.grade-badge-big {
+  width: 44px; height: 44px;
+  border-radius: var(--radius-sm);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.2rem; font-weight: 700;
+  flex-shrink: 0;
+}
+.grade-badge-big.g3 { background: rgba(41,128,185,0.12); color: #2980b9; }
+.grade-badge-big.g4 { background: rgba(183,118,10,0.12); color: #b8760a; }
+.grade-badge-big.g5 { background: rgba(51,85,204,0.12);  color: var(--color-accent); }
+.grade-card-info { flex: 1; min-width: 0; }
+.grade-card-label { font-size: 0.95rem; font-weight: 600; color: var(--text-primary); }
+.grade-card-criteria {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  margin-top: 3px;
+  line-height: 1.5;
+}
+.grade-card-count {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+.grade-card-criteria-blocks {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: 10px;
+}
+.cr-block {
+  display: flex;
+  align-items: center;
+  font-size: 0.85rem;
+  border: none;
+  background: transparent;
+  padding: 0;
+}
+.cr-pct {
+  padding: 0;
+  background: transparent;
+  border: none;
+  min-width: 70px;
+  color: var(--text-primary);
+  font-weight: 600;
+}
+.cr-gr {
+  padding: 0;
+  background: transparent !important;
+  color: var(--text-secondary) !important;
+}
+.cr-gr::before {
+  content: '→';
+  margin-right: 8px;
+  color: var(--border);
+}
+.cr-block.exc .cr-gr { color: var(--color-accent) !important; font-weight: 600; }
+.cr-block.ok .cr-gr { color: #16a34a !important; font-weight: 600; }
+.cr-block.warn .cr-gr { color: #b8760a !important; font-weight: 600; }
+.cr-block.err .cr-gr { color: #dc2626 !important; font-weight: 600; }
+
+.modal-footer { display: flex; gap: var(--space-md); justify-content: flex-end; }
+
+/* Модальное: античит */
+.warn-box {
+  text-align: center;
+  max-width: 420px;
+}
+.warn-img {
+  width: 130px;
+  height: 130px;
+  object-fit: contain;
+  margin: 0 auto var(--space-lg);
+  display: block;
+  border-radius: var(--radius-md);
+}
+.warn-title {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: var(--space-sm);
+}
+.warn-text {
+  font-size: 0.88rem;
+  color: var(--text-secondary);
+  line-height: 1.6;
+  margin-bottom: var(--space-lg);
+}
+.warn-text.red { color: #991b1b; }
+
+/* ── Печать ────────────────────────────────────── */
+@media print {
+  .app-header, .back-link, .rep-actions, .screen:not(#s-report) { display: none !important; }
+  #s-report { display: block !important; }
+  .modal-overlay { display: none !important; }
+  .report-card { border: none; box-shadow: none; }
+  body { background: #fff; }
+}
+</style>
+</head>
+<body>
+
+<div class="app-shell">
+
+  <!-- ══ ШАПКА ══ -->
+  <header class="app-header">
+    <div class="container">
+      <div class="header-inner">
+        <a href="index.html" class="app-logo" aria-label="На главную">
+          <div class="logo-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/>
+            </svg>
+          </div>
+          <span class="logo-text">Тестовые формы</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- ══ ГЛАВНАЯ ОБЛАСТЬ ══ -->
+  <main>
+
+    <!-- ████ ЭКРАН 1: ВХОД ████ -->
+    <div class="screen" id="s-entry">
+      <div class="runner-wrap">
+        <a href="index.html" class="back-link">
+          <svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg>
+          Все тесты
+        </a>
+
+        <div class="entry-card">
+          <div class="entry-header">
+            <div class="entry-icon-big" id="entry-icon">📋</div>
+            <div>
+              <div class="entry-title-text" id="entry-title">Загрузка…</div>
+              <div class="entry-desc-text"  id="entry-desc"></div>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="inp-name">Фамилия И.О.</label>
+            <input class="form-input" id="inp-name" type="text"
+                   placeholder="Например: Иванов И.И." autocomplete="name" />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="inp-group">Группа</label>
+            <input class="form-input" id="inp-group" type="text"
+                   placeholder="Например: ТС-21" />
+          </div>
+
+          <div class="entry-divider"></div>
+
+          <div class="entry-actions">
+            <button class="btn-secondary" id="btn-prep">
+              📖 Подготовиться
+            </button>
+            <button class="btn-primary" id="btn-select-grade">
+              Выбрать оценку
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ████ ЭКРАН 2: ПОДГОТОВКА ████ -->
+    <div class="screen" id="s-prep">
+      <div class="runner-wrap">
+        <div class="prep-bar">
+          <div>
+            <div class="prep-bar-title">📖 Материалы для подготовки</div>
+            <div class="prep-bar-sub">Все вопросы с правильными ответами</div>
+          </div>
+          <div class="prep-bar-actions">
+            <button class="btn-secondary" id="btn-back-prep">← Назад</button>
+          </div>
+        </div>
+        <div class="prep-filters" id="prep-filters">
+          <button class="prep-filter-btn active" data-filter="all">Все вопросы</button>
+          <button class="prep-filter-btn" data-filter="3">Оценка 3</button>
+          <button class="prep-filter-btn" data-filter="4">Оценка 4</button>
+          <button class="prep-filter-btn" data-filter="5">Оценка 5</button>
+        </div>
+        <div id="prep-list"></div>
+      </div>
+    </div>
+
+    <!-- ████ ЭКРАН 3: ТЕСТ ████ -->
+    <div class="screen" id="s-test">
+      <div class="runner-wrap">
+
+        <!-- Инфо-строка -->
+        <div class="test-topbar">
+          <span class="test-student" id="test-name"></span>
+          <span class="test-badge" id="test-badge"></span>
+          <span class="test-timer" id="test-timer">00:00</span>
+        </div>
+
+        <!-- Прогресс -->
+        <div class="progress-wrap">
+          <div class="progress-meta">
+            <span id="q-counter">1 / 1</span>
+            <span id="q-score">0 из 0</span>
+          </div>
+          <div class="progress-bar">
+            <div class="progress-fill" id="progress-fill" style="width:0%"></div>
+          </div>
+        </div>
+
+        <!-- Карточка вопроса -->
+        <div class="question-card" id="question-card">
+          <div class="q-num" id="q-num">Вопрос 1</div>
+          <div class="q-text" id="q-text"></div>
+
+          <ul class="options-list" id="options-list"></ul>
+
+          <div class="hint-row">
+            <button class="hint-btn" id="hint-btn" type="button">
+              <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+              Подсказка
+            </button>
+            <span class="hint-counter" id="hint-counter" style="display:none"></span>
+          </div>
+          <div class="hint-box" id="hint-box"></div>
+
+          <div class="feedback-wrap" id="feedback-wrap">
+            <div class="feedback-main" id="feedback-main"></div>
+            <button class="exp-toggle-btn" id="exp-toggle-btn" type="button" style="display:none">
+              <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+              <span>Показать объяснения</span>
+            </button>
+            <div id="wrong-exps" style="display:none"></div>
+          </div>
+        </div>
+
+        <div class="nav-row">
+          <button class="btn-next" id="btn-next" type="button">Проверить</button>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- ████ ЭКРАН 4: ОТЧЁТ ████ -->
+    <div class="screen" id="s-report">
+      <div class="runner-wrap">
+
+        <div class="report-card">
+
+          <!-- Шапка отчёта -->
+          <div class="report-header">
+            <div class="report-header-title">Отчёт о прохождении теста</div>
+            <div class="report-header-meta" id="rep-date"></div>
+          </div>
+
+          <div class="report-body">
+
+            <!-- Студент + тест -->
+            <div class="rep-info-grid">
+              <div class="rep-info-item">
+                <label>Студент</label>
+                <span id="rep-student"></span>
+              </div>
+              <div class="rep-info-item">
+                <label>Группа</label>
+                <span id="rep-group"></span>
+              </div>
+              <div class="rep-info-item">
+                <label>Тест</label>
+                <span id="rep-test-title"></span>
+              </div>
+              <div class="rep-info-item">
+                <label>Уровень</label>
+                <span id="rep-level"></span>
+              </div>
+            </div>
+
+            <!-- Итоговая оценка -->
+            <div class="rep-grade-block" id="rep-grade-block">
+              <div class="rep-grade-icon" id="rep-grade-icon"></div>
+              <span class="rep-grade-num" id="rep-grade-num"></span>
+              <div class="rep-grade-label" id="rep-grade-label"></div>
+            </div>
+
+            <!-- Статистика -->
+            <div class="rep-stats">
+              <div class="rep-stat">
+                <div class="rep-stat-val" id="rep-time"></div>
+                <div class="rep-stat-lbl">Время</div>
+              </div>
+              <div class="rep-stat">
+                <div class="rep-stat-val" id="rep-score"></div>
+                <div class="rep-stat-lbl">Правильных</div>
+              </div>
+              <div class="rep-stat">
+                <div class="rep-stat-val" id="rep-pct"></div>
+                <div class="rep-stat-lbl">Верных ответов</div>
+              </div>
+            </div>
+
+            <!-- Компактный отчёт без таблицы и шкалы баллов -->
+            <!-- Совет при неуд. -->
+            <div class="rep-advice" id="rep-advice" style="display:none">
+              ⚠️ Оценка <strong>2 (неудовлетворительно)</strong>. Рекомендуем изучить материал с помощью режима «Подготовиться» и пройти тест повторно.
+            </div>
+
+            <!-- Кнопки -->
+            <div class="rep-actions">
+              <button class="btn-secondary" id="btn-retake" style="display:none">
+                🔄 Пройти снова
+              </button>
+              <button class="btn-primary"   id="btn-home"   style="display:none">
+                На главную
+              </button>
+              <button class="btn-secondary" id="btn-print">
+                🖨 Распечатать
+              </button>
+            </div>
+
+          </div><!-- /report-body -->
+        </div><!-- /report-card -->
+
+      </div>
+    </div>
+
+    <!-- ████ ЭКРАН: ОШИБКА ████ -->
+    <div class="screen" id="s-error">
+      <div class="runner-wrap">
+        <div class="error-screen">
+          <div style="font-size:3rem">⚠️</div>
+          <p id="err-msg">Произошла ошибка</p>
+          <br/>
+          <a href="index.html" class="btn-primary" style="display:inline-flex;text-decoration:none">← На главную</a>
+        </div>
+      </div>
+    </div>
+
+  </main>
+</div>
+
+<!-- ██████████ МОДАЛЬНОЕ: ВЫБОР ОЦЕНКИ ██████████ -->
+<div class="modal-overlay hidden" id="m-grade" role="dialog" aria-modal="true" aria-label="Выбор уровня оценки">
+  <div class="modal-box">
+    <div class="modal-title">Выберите уровень оценки</div>
+    <div class="modal-sub">
+      Выберите, на какую оценку хотите сдать тест.<br/>
+      Чем выше оценка — тем сложнее вопросы.
+    </div>
+
+    <div class="grade-cards">
+
+      <!-- Оценка 3 -->
+      <div class="grade-card" data-grade="3" role="radio" tabindex="0" aria-label="На оценку 3">
+        <div class="grade-badge-big g3">3</div>
+        <div class="grade-card-info">
+          <div class="grade-card-label">На оценку 3</div>
+          <div class="grade-card-criteria-blocks">
+            <div class="cr-block ok"><span class="cr-pct">От 50%</span><span class="cr-gr">Оценка 3</span></div>
+            <div class="cr-block err"><span class="cr-pct">Меньше</span><span class="cr-gr">Оценка 2</span></div>
+          </div>
+        </div>
+        <div class="grade-card-count" id="g3-count"></div>
+      </div>
+
+      <!-- Оценка 4 -->
+      <div class="grade-card" data-grade="4" role="radio" tabindex="0" aria-label="На оценку 4">
+        <div class="grade-badge-big g4">4</div>
+        <div class="grade-card-info">
+          <div class="grade-card-label">На оценку 4</div>
+          <div class="grade-card-criteria-blocks">
+            <div class="cr-block ok"><span class="cr-pct">От 50%</span><span class="cr-gr">Оценка 4</span></div>
+            <div class="cr-block warn"><span class="cr-pct">От 30%</span><span class="cr-gr">Оценка 3</span></div>
+            <div class="cr-block err"><span class="cr-pct">Меньше</span><span class="cr-gr">Оценка 2</span></div>
+          </div>
+        </div>
+        <div class="grade-card-count" id="g4-count"></div>
+      </div>
+
+      <!-- Оценка 5 -->
+      <div class="grade-card" data-grade="5" role="radio" tabindex="0" aria-label="На оценку 5">
+        <div class="grade-badge-big g5">5</div>
+        <div class="grade-card-info">
+          <div class="grade-card-label">На оценку 5</div>
+          <div class="grade-card-criteria-blocks">
+            <div class="cr-block exc"><span class="cr-pct">От 70%</span><span class="cr-gr">Оценка 5</span></div>
+            <div class="cr-block ok"><span class="cr-pct">От 50%</span><span class="cr-gr">Оценка 4</span></div>
+            <div class="cr-block warn"><span class="cr-pct">От 30%</span><span class="cr-gr">Оценка 3</span></div>
+            <div class="cr-block err"><span class="cr-pct">Меньше</span><span class="cr-gr">Оценка 2</span></div>
+          </div>
+        </div>
+        <div class="grade-card-count" id="g5-count"></div>
+      </div>
+
+    </div>
+
+    <div class="modal-footer">
+      <button class="btn-secondary" id="btn-close-grade" style="flex:initial;padding:11px 20px">Отмена</button>
+      <button class="btn-primary"   id="btn-start-test"  disabled>Начать тест</button>
+    </div>
+  </div>
+</div>
+
+<!-- ██████████ МОДАЛЬНОЕ: АНТИЧИТ #1 (первое нарушение) ██████████ -->
+<div class="modal-overlay hidden" id="m-warn1" role="alertdialog" aria-modal="true">
+  <div class="modal-box warn-box">
+    <img class="warn-img" src="img/warning.png" alt="Предупреждение" />
+    <div class="warn-title">🚫 Нельзя покидать страницу!</div>
+    <div class="warn-text">
+      Во время тестирования запрещено переходить на другие вкладки или страницы.<br/><br/>
+      При <strong>повторном</strong> нарушении тест начнётся <strong>заново</strong>.
+    </div>
+    <button class="btn-primary" id="btn-continue-warn" style="width:100%">Продолжить тест</button>
+  </div>
+</div>
+
+<!-- ██████████ МОДАЛЬНОЕ: АНТИЧИТ #2 (второе нарушение) ██████████ -->
+<div class="modal-overlay hidden" id="m-warn2" role="alertdialog" aria-modal="true">
+  <div class="modal-box warn-box">
+    <img class="warn-img" src="img/warning.png" alt="Перезапуск теста" />
+    <div class="warn-title">⚠️ Второй выход из теста</div>
+    <div class="warn-text red">
+      Вам следует заранее <strong>хорошо подготовиться</strong> к тестированию.<br/><br/>
+      Тест начнётся <strong>сначала</strong>.
+    </div>
+    <button class="btn-primary" id="btn-restart-warn" style="width:100%;background:#E03030">Пройти заново</button>
+  </div>
+</div>
+
+<!-- Скрипты -->
+<script src="js/tests-config.js"></script>
+<script src="js/anticheat.js"></script>
+<script src="js/runner.js"></script>
+
+</body>
+</html>
